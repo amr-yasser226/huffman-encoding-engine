@@ -1,0 +1,112 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{listings}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+
+% Setup page geometry
+\geometry{a4paper, margin=1in}
+
+% Define custom colors
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
+\definecolor{primary}{RGB}{34, 49, 63}
+
+% Hyperlink configuration
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=blue
+}
+
+% Code listing styling
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen}\itshape,
+    keywordstyle=\color{magenta}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=10pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4,
+    frame=L,
+    rulecolor=\color{black!30},
+    framerule=1pt
+}
+\lstset{style=mystyle}
+
+% Header and Footer setup
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textbf{DSAI 325} - Assignment 3}
+\lhead{\textbf{Information Theory (Data Compression)}}
+\rfoot{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Huge \textbf{Implementation of Standard Huffman}} \\[0.5cm]
+    {\Large DSAI 325: Introduction to Information Theory} \\[0.5cm]
+    {\large \textbf{Student Name:} Amr Yasser} \\[0.8cm]
+    \rule{\linewidth}{0.5mm}
+\end{center}
+
+\vspace{1cm}
+
+\section*{1. Introduction}
+This document serves as the formal report for Assignment 3, containing the complete Java implementation of the \textbf{Standard Huffman Encoding and Decoding} algorithm. The implementation includes entropy calculation, Huffman tree construction via a priority queue, code table generation, binary file compression using \texttt{BitSet}, and lossless decompression.
+
+\vspace{0.5cm}
+
+\section*{2. Test Cases Evaluation}
+
+To validate the correctness and efficiency of the implemented Huffman algorithm, two dedicated test cases were applied. The results demonstrated successful compression and flawless decompression. These test files are strictly organized within the \texttt{tests/} directory for validation purposes.
+
+\begin{tcolorbox}[colback=blue!5,colframe=primary,title=\textbf{Test Case 1}]
+    \begin{itemize}[leftmargin=*]
+        \item \textbf{Input Text:} \texttt{ABABABABA}
+        \item \textbf{Original File Size:} 10 bytes
+        \item \textbf{Compressed Data Size:} 6 bytes
+        \item \textbf{Entropy:} $H = 1.3610$ bits/symbol
+        \item \textbf{Average Code Length:} $L = 1.5000$ bits/symbol
+    \end{itemize}
+    \textit{Observation:} Huffman coding achieved a 40\% reduction in file size. The average code length (1.5 bits/symbol) is close to the entropy lower bound (1.36 bits/symbol), which demonstrates near-optimal compression.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!5,colframe=primary,title=\textbf{Test Case 2}]
+    \begin{itemize}[leftmargin=*]
+        \item \textbf{Input Text:} \texttt{TOBEORNOTTOBEORTOBEORNOT}
+        \item \textbf{Original File Size:} 25 bytes
+        \item \textbf{Compressed Data Size:} 13 bytes
+        \item \textbf{Entropy:} $H = 2.5689$ bits/symbol
+        \item \textbf{Average Code Length:} $L = 2.6000$ bits/symbol
+    \end{itemize}
+    \textit{Observation:} A 48\% compression ratio was achieved. The average Huffman code length (2.6 bits/symbol) closely approaches the entropy bound (2.57 bits/symbol), confirming efficient encoding. In larger files with more repetitive patterns, compression rates improve further.
+\end{tcolorbox}
+
+\newpage
+
+\section*{3. Java Source Code}
+
+Below is the complete implementation comprising the \texttt{calculateEntropy}, \texttt{buildHuffmanTree}, \texttt{generateHuffmanCodes}, \texttt{encode}, \texttt{decode}, and interactive \texttt{main} methodologies. Advanced functionalities---such as \texttt{BitSet}-based binary storage and code table persistence---are well commented and clearly integrated.
+
+\vspace{0.4cm}
+\lstinputlisting[language=Java, caption= Huffman.java Source Code]{../Huffman.java}
+
+\end{document}
